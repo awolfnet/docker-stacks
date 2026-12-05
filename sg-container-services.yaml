@@ -12,9 +12,9 @@ services:
   postgres:
     image: postgres:17
     restart: unless-stopped
-      environment:
-        POSTGRES_PASSWORD: 27b9320f2931eb6cc4a512a1d03007b8
-        TZ: Asia/Singapore
+    environment:
+      POSTGRES_PASSWORD: 27b9320f2931eb6cc4a512a1d03007b8
+      TZ: Asia/Singapore
     volumes:
       - postgres-data:/var/lib/postgresql/data
     networks:
