@@ -9,7 +9,17 @@ services:
     networks:
       vxlan106540:
         ipv4_address: 10.65.40.2
-
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+      environment:
+        POSTGRES_PASSWORD: 27b9320f2931eb6cc4a512a1d03007b8
+        TZ: Asia/Singapore
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      vxlan106540:
+        ipv4_address: 10.65.40.8
   dbmanage:
     image: dbeaver/cloudbeaver:latest
     restart: unless-stopped
@@ -45,6 +55,7 @@ services:
         ipv4_address: 10.65.40.12
 volumes:
   database-data:
+  postgres-data:
   radius-log:
   radius-webroot:
   radius-webconfig:
