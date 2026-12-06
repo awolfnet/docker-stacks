@@ -45,7 +45,7 @@ services:
       vxlan106540:
         ipv4_address: 10.65.40.11
   ucm:
-    image: neyslim/ultimate-ca-manager:3
+    image: neyslim/ultimate-ca-manager:2.254.9-fips
     restart: unless-stopped
     volumes:
       - ucm-data:/opt/ucm/data
