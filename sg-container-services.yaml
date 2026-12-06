@@ -50,6 +50,9 @@ services:
     volumes:
       - ucm-data:/opt/ucm/data
       - ucm-config:/etc/ucm
+    environment:
+      TZ: Asia/Singapore
+      UCM_ACCEPT_MAJOR_UPGRADE: "3"
     networks:
       vxlan106540:
         ipv4_address: 10.65.40.12
